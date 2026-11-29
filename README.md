@@ -6,3 +6,7 @@
 ## How to Run
 ```bash
 docker compose up --build
+## Test Credentials
+
+- **Username:** admin
+- **Password:** 1234
