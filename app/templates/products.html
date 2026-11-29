@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Products</h2>
+    {% if session.get("role") == "admin" %}
+      <a class="btn btn-primary" href="{{ url_for('add_product') }}">+ Add Product</a>
+    {% endif %}
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>SKU</th>
+        <th>Product Name</th>
+        <th>Category</th>
+        <th>Supplier</th>
+        <th>Stock</th>
+        <th>Unit Price</th>
+        {% if session.get("role") == "admin" %}
+          <th>Actions</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+        <tr>
+          <td>{{ p.product_id }}</td>
+          <td>{{ p.sku }}</td>
+          <td>{{ p.product_name }}</td>
+          <td>{{ p.category_name }}</td>
+          <td>{{ p.supplier_name }}</td>
+          <td>{{ p.stock_quantity }}</td>
+          <td>{{ p.unit_price }}</td>
+          {% if session.get("role") == "admin" %}
+            <td>
+              <a class="btn btn-secondary" href="{{ url_for('edit_product', product_id=p.product_id) }}">Edit</a>
+              <form class="inline-form" method="post" action="{{ url_for('delete_product', product_id=p.product_id) }}" onsubmit="return confirm('Delete this product?');">
+                <button class="btn btn-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>Record Stock Movement (IN / OUT)</h3>
+  <form method="post" action="{{ url_for('add_movement') }}">
+    <label for="product_id">Product</label>
+    <select id="product_id" name="product_id" required>
+      {% for p in products %}
+        <option value="{{ p.product_id }}">{{ p.sku }} - {{ p.product_name }} (Stock: {{ p.stock_quantity }})</option>
+      {% endfor %}
+    </select>
+
+    <label for="movement_type">Movement Type</label>
+    <select id="movement_type" name="movement_type" required>
+      <option value="IN">IN</option>
+      <option value="OUT">OUT</option>
+    </select>
+
+    <label for="quantity">Quantity</label>
+    <input id="quantity" name="quantity" type="number" min="1" required />
+
+    <br />
+    <button class="btn btn-primary" type="submit">Save Movement</button>
+  </form>
+
+  <h3>Recent Stock Movements</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>User</th>
+        <th>Type</th>
+        <th>Quantity</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in movements %}
+        <tr>
+          <td>{{ m.movement_id }}</td>
+          <td>{{ m.product_name }}</td>
+          <td>{{ m.username }}</td>
+          <td>{{ m.movement_type }}</td>
+          <td>{{ m.quantity }}</td>
+          <td>{{ m.movement_date }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

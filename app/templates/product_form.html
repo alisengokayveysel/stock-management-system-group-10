@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ "Add Product" if mode == "create" else "Edit Product" }}</h2>
+
+  <form method="post">
+    <label for="sku">SKU</label>
+    <input id="sku" name="sku" type="text" value="{{ product.sku if product else '' }}" required />
+
+    <label for="product_name">Product Name</label>
+    <input id="product_name" name="product_name" type="text" value="{{ product.product_name if product else '' }}" required />
+
+    <label for="category_id">Category</label>
+    <select id="category_id" name="category_id" required>
+      {% for c in categories %}
+        <option value="{{ c.category_id }}" {% if product and product.category_id == c.category_id %}selected{% endif %}>
+          {{ c.category_name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="supplier_id">Supplier</label>
+    <select id="supplier_id" name="supplier_id" required>
+      {% for s in suppliers %}
+        <option value="{{ s.supplier_id }}" {% if product and product.supplier_id == s.supplier_id %}selected{% endif %}>
+          {{ s.company_name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="stock_quantity">Stock Quantity</label>
+    <input id="stock_quantity" name="stock_quantity" type="number" min="0" value="{{ product.stock_quantity if product else 0 }}" required />
+
+    <label for="unit_price">Unit Price</label>
+    <input id="unit_price" name="unit_price" type="number" step="0.01" min="0.01" value="{{ product.unit_price if product else '' }}" required />
+
+    <br />
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="{{ url_for('products') }}">Cancel</a>
+  </form>
+{% endblock %}
+
+
+
+
