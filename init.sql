@@ -49,10 +49,10 @@ CREATE TABLE stock_movements (
 );
 
 INSERT INTO users (username, password_hash, role, full_name) VALUES
-('batuhankiyak', 'pbkdf2:sha256:600000$0b398229bb2f4c84$c1756f5d5e03a3dc0166a353166700c39fe5595605161f612789a8d8d0be6e43', 'admin', 'Batuhan Kiyak'),
-('incigunes', 'pbkdf2:sha256:600000$385fd5fd39f9a713$593b6f174568d01a815e5f7c27c1ab8c3d79e3c4c48a3b4cb4653f8a57ab974d', 'staff', 'Inci Gunes'),
-('alikeremonat', 'pbkdf2:sha256:600000$385fd5fd39f9a713$593b6f174568d01a815e5f7c27c1ab8c3d79e3c4c48a3b4cb4653f8a57ab974d', 'staff', 'Alikerem Onat Oguz'),
-('gokayalisen', 'pbkdf2:sha256:600000$385fd5fd39f9a713$593b6f174568d01a815e5f7c27c1ab8c3d79e3c4c48a3b4cb4653f8a57ab974d', 'staff', 'Gokay Alisen');
+('batuhankiyak', 'pbkdf2:sha256:600000$ms9bqgwtgbty7Q9E$b5fb864afc0ae97e5da17a7b3ad048187bb279d9afe6c3e17c46e6d46bec5971', 'admin', 'Batuhan Kiyak'),
+('incigunes', 'pbkdf2:sha256:600000$Gmf9DJ8DgLCtFMGN$2dbaa0cc5e1b64fa7bc50154ca9d0a438edf64d99adbf0cd8318d1c0d8038883', 'staff', 'Inci Gunes'),
+('alikeremonat', 'pbkdf2:sha256:600000$Gmf9DJ8DgLCtFMGN$2dbaa0cc5e1b64fa7bc50154ca9d0a438edf64d99adbf0cd8318d1c0d8038883', 'staff', 'Alikerem Onat Oguz'),
+('gokayalisen', 'pbkdf2:sha256:600000$Gmf9DJ8DgLCtFMGN$2dbaa0cc5e1b64fa7bc50154ca9d0a438edf64d99adbf0cd8318d1c0d8038883', 'staff', 'Gokay Alisen');
 
 INSERT INTO categories (category_name, description) VALUES
 ('Electronics', 'Electronic devices and cables'),
