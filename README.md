@@ -14,5 +14,10 @@ docker compose up --build
 
 ## Test Credentials
 
+### Admin
 - **Username:** batuhankiyak
 - **Password:** Admin123!
+
+### Staff / Standard User
+- **Usernames:** incigunes, alikeremonat, gokayalisen
+- **Password:** Staff123!
