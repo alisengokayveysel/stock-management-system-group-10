@@ -1,5 +1,7 @@
 # Stock Management System (Group 10)
 
+Stok takip ve yonetim web uygulamasi.
+
 ## Application URL
 
 http://localhost:5000
@@ -12,5 +14,5 @@ docker compose up --build
 
 ## Test Credentials
 
-- **Username:** admin
-- **Password:** 1234
+- **Username:** batuhankiyak
+- **Password:** Admin123!
