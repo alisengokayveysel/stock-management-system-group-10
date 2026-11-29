@@ -5,7 +5,8 @@ Stok takip ve yonetim web uygulamasi.
 
 ## Application URL
 
-- **Live (AWS EC2):** http://13.61.12.22:5000
+**Custom Domain URL:** http://cmpe341group.space:5000
+- **Direct Server IP URL:** http://13.61.12.22:5000
 - **Local:** http://localhost:5000
 
 ## How to Run (Local)
